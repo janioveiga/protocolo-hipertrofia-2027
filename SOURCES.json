@@ -1,0 +1,314 @@
+[
+  {
+    "id": "S1",
+    "title": "Effect of Small and Large Energy Surpluses on Strength, Muscle, and Skinfold Thickness in Resistance-Trained Individuals: A Parallel Groups Design",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/37914977/",
+    "date": "2023-11-02",
+    "type": "PRIMÁRIA",
+    "reliability_note": "RCT paralelo (Helms et al., Sports Med Open); mostra que superávit grande aumenta primariamente gordura vs superávit moderado."
+  },
+  {
+    "id": "S2",
+    "title": "Is an Energy Surplus Required to Maximize Skeletal Muscle Hypertrophy Associated With Resistance Training",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/31482093/",
+    "date": "2019",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Revisão clássica (Slater et al., Front Nutr) sobre magnitude de superávit (10-20%) e nutrição para hipertrofia."
+  },
+  {
+    "id": "S3",
+    "title": "Weight Gain Recommendations for Athletes and Military Personnel: a Critical Review of the Evidence",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/35233712/",
+    "date": "2022-06",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Revisão crítica apontando dificuldade de ganhar 0,45 kg/sem predominantemente como massa magra e utilidade de calorias líquidas/densas."
+  },
+  {
+    "id": "S4",
+    "title": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+    "date": "2026-02",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-regressão recente (Pelland et al., 2026) sobre dose-resposta de volume semanal e frequência (inclui contagem fracional de sinergistas)."
+  },
+  {
+    "id": "S5",
+    "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    "date": "2017-06",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise clássica (Schoenfeld et al.) estabelecendo referência de 10+ séries/músculo/semana."
+  },
+  {
+    "id": "S6",
+    "title": "Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+    "date": "2024-09",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-regressão (Robinson, Pelland et al., 2024) sobre proximidade da falha (RIR)."
+  },
+  {
+    "id": "S7",
+    "title": "Similar muscle hypertrophy following eight weeks of resistance training to momentary muscular failure or with repetitions-in-reserve in resistance-trained individuals",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/38393985/",
+    "date": "2024-01",
+    "type": "PRIMÁRIA",
+    "reliability_note": "RCT (Refalo et al., 2024) confirmando hipertrofia equivalente entre falha e RIR 1-2 com menos fadiga."
+  },
+  {
+    "id": "S8",
+    "title": "Muscle hypertrophy and strength gains after resistance training with different volume-matched loads: a systematic review and meta-analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/35015560/",
+    "date": "2022-04",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise confirmando hipertrofia equivalente em ampla faixa de repetições e vantagem de cargas maiores para força."
+  },
+  {
+    "id": "S9",
+    "title": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/39205815/",
+    "date": "2024",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise Bayesiana (Singer et al., 2024): >60s supera <=60s; platô prático acima de >90s."
+  },
+  {
+    "id": "S10",
+    "title": "Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/34170576/",
+    "date": "2021-10",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise favorecendo amplitude completa (Full ROM) para força e hipertrofia de membros inferiores."
+  },
+  {
+    "id": "S11",
+    "title": "Does Muscle Length Influence Regional Hypertrophy? A Systematic Review and Meta-Analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/40570881/",
+    "date": "2025-12",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Contra-evidência recente ao hype extremo de parciais alongadas; equivalência prática geral."
+  },
+  {
+    "id": "S12",
+    "title": "Effects of Periodization on Strength and Muscle Hypertrophy in Volume-Equated Resistance Training Programs: A Systematic Review and Meta-analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/35044672/",
+    "date": "2022-07",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (Moesgaard et al., 2022): periodização beneficia força, não hipertrofia isolada com volume equalizado."
+  },
+  {
+    "id": "S13",
+    "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+    "date": "2018-03",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-regressão referência (Morton et al., BJSM): platô de ganho de massa magra em ~1,62 g/kg/dia."
+  },
+  {
+    "id": "S14",
+    "title": "Effects of Timing and Types of Protein Supplementation on Improving Muscle Mass, Strength, and Physical Performance in Adults Undergoing Resistance Training: A Network Meta-Analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/38039960/",
+    "date": "2024-01-01",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Network meta-analysis (116 RCTs, 4.711 participantes): ingestão diária total supera relevância do timing."
+  },
+  {
+    "id": "S15",
+    "title": "The Effects of Creatine Supplementation Combined with Resistance Training on Regional Measures of Muscle Hypertrophy: A Systematic Review with Meta-Analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/37432300/",
+    "date": "2023-04-28",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (Burke et al., Nutrients): benefício consistente de creatina + treino em imagem direta, ligeiramente maior em jovens."
+  },
+  {
+    "id": "S16",
+    "title": "Resistance Training for Children and Adolescents (AAP Policy Statement)",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/32457216/",
+    "date": "2020-06",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Posicionamento oficial da Academia Americana de Pediatria confirmando segurança e benefícios do treino de força em adolescentes."
+  },
+  {
+    "id": "S17",
+    "title": "The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment",
+    "url_or_doi": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7785053/",
+    "date": "2021-01-05",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Evidência mecanicista/clínica de resistência anabólica aguda por privação de sono."
+  },
+  {
+    "id": "S18",
+    "title": "Effects of resistance training variables on muscle hypertrophy in resistance-trained individuals: A systematic review",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/43200263/",
+    "date": "2026-10",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Revisão sistemática (2026) confirmando volume e esforço como variáveis dominantes."
+  },
+  {
+    "id": "S19",
+    "title": "The effect of muscle warm-up on voluntary and evoked force-time parameters: A systematic review and meta-analysis with meta-regression",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/39864808/",
+    "date": "2025-12",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise com meta-regressão (33 estudos, n=921, JSHS): elevação da temperatura muscular aumenta RFD e potência (+3,7%/°C), sem alterar força máxima isométrica."
+  },
+  {
+    "id": "S20",
+    "title": "Effect of warm-up protocols using lower and higher loads on multiple-set back squat volume-load",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/39006036/",
+    "date": "2024",
+    "type": "PRIMÁRIA",
+    "reliability_note": "RCT cruzado (PeerJ): PAPE pesado (90% 1RM) não supera aquecimento específico submáximo no volume-carga total de múltiplas séries (melhora leve só na 1ª série)."
+  },
+  {
+    "id": "S21",
+    "title": "Exercise-Based Strategies from Warm-Up to Training: A Systematic Review of Performance Enhancement and Injury Prevention",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/42188564/",
+    "date": "2026-05-06",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Revisão sistemática (40 estudos, Sports): aquecimento neuromuscular, mobilidade dinâmica e excêntrico sustentam performance e mitigam lesões; sono/nutrição dominam recuperação."
+  },
+  {
+    "id": "S22",
+    "title": "Maximizing Adaptations in Concurrent Training: An Umbrella Review of Meta-analyses",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/41762427/",
+    "date": "2026-06",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Umbrella Review (17 meta-análises, 144 estudos, Sports Med): treino concorrente melhora VO2máx preservando hipertrofia/força; tendência favorece musculação antes do cardio."
+  },
+  {
+    "id": "S23",
+    "title": "Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/34757594/",
+    "date": "2022-03",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (43 estudos, Schumann et al., Sports Med): sem interferência em hipertrofia (SMD -0,01) ou força máxima (-0,06); atenua potência na mesma sessão vs. separação >=3h."
+  },
+  {
+    "id": "S24",
+    "title": "Concurrent Strength and Endurance Training: A Systematic Review and Meta-Analysis on the Impact of Sex and Training Status",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/37847373/",
+    "date": "2024-02",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (59 estudos, n=1.346, Sports Med): contra-evidência importante — homens mostram pequena interferência em força de membros inferiores (SMD -0,43), mas não em superiores."
+  },
+  {
+    "id": "S25",
+    "title": "Acute Effects of Aerobic Exercise on Muscle Strength and Power in Trained Male Individuals: A Systematic Review with Meta-analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/34878640/",
+    "date": "2022-06",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (15 estudos, Sports Med): aeróbio antes da musculação derruba força aguda (pior se >30 min ou moderada-alta intensidade); reforça ordem Força -> Cardio ou sessões separadas."
+  },
+  {
+    "id": "S26",
+    "title": "Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/37730925/",
+    "date": "2023-09-21",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Consenso Delphi internacional (Bell et al., Sports Med Open): define princípios de deload (redução de volume/estresse por ~1 semana para restaurar prontidão)."
+  },
+  {
+    "id": "S27",
+    "title": "Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/38274324/",
+    "date": "2024",
+    "type": "PRIMÁRIA",
+    "reliability_note": "RCT (Coleman et al., PeerJ): contra-evidência ao deload fixo prematuro — 1 sem de deload manteve hipertrofia igual, mas reduziu ganhos de força inferior vs. contínuo."
+  },
+  {
+    "id": "S28",
+    "title": "Effects of deload periods in resistance training on muscle hypertrophy and strength endurance in untrained young men using a randomized within subject design",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/41730991/",
+    "date": "2026-02-24",
+    "type": "PRIMÁRIA",
+    "reliability_note": "RCT intra-sujeito (Scientific Reports, 2026): semanas de deload (redução de volume/frequência) não prejudicam hipertrofia nem força-resistência em jovens destreinados."
+  },
+  {
+    "id": "S29",
+    "title": "The Effect of Load and Volume Autoregulation on Muscular Strength and Hypertrophy: A Systematic Review and Meta-Analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/35038063/",
+    "date": "2022-01-15",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (15 estudos, Sports Med Open): autorregulação de carga equipara/supera % fixo; perda de velocidade >20-25% favorece hipertrofia e <=25% favorece força máxima."
+  },
+  {
+    "id": "S30",
+    "title": "Accuracy of Intraset Repetitions-in-Reserve Predictions During the Bench Press Exercise in Resistance-Trained Male and Female Subjects",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/37967832/",
+    "date": "2024-03-01",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Estudo experimental (Refalo et al., JSCR): alta acurácia de RIR em 75% 1RM (erro absoluto médio 0,65 reps) para 1 e 3 RIR."
+  },
+  {
+    "id": "S31",
+    "title": "Estimating Repetitions in Reserve in Four Commonly Used Resistance Exercises",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/33337690/",
+    "date": "2020-12-17",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Contra-evidência para séries leves (Hughes et al., JSCR): acurácia do RIR cai em cargas <=65-75% 1RM (subestimação >1 rep), exigindo calibração periódica."
+  },
+  {
+    "id": "S32",
+    "title": "Effects of two nights partial sleep deprivation on an evening submaximal weightlifting performance; are 1 h powernaps useful on the day of competition?",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/30626222/",
+    "date": "2019-03",
+    "type": "PRIMÁRIA",
+    "reliability_note": "RCT cruzado (Chronobiol Int): 2 noites de restrição de sono reduzem potência no supino (-11,2%) e leg press (-5,7%) e elevam RPE; cochilo de 1 h mitiga a queda."
+  },
+  {
+    "id": "S33",
+    "title": "Machines and free weight exercises: a systematic review and meta-analysis comparing changes in muscle size, strength, and power",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/34609100/",
+    "date": "2022-08",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise multinível (Heidel et al.): máquinas e pesos livres geram hipertrofia idêntica (ES -0,01) e força geral equivalente; valida substituições biomecânicas seguras."
+  },
+  {
+    "id": "S34",
+    "title": "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/35438660/",
+    "date": "2022-06-01",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Revisão sistemática (Kassiano et al., JSCR): variação anatômica sistemática ajuda hipertrofia regional, mas rotação excessiva/aleatória prejudica adaptações."
+  },
+  {
+    "id": "S35",
+    "title": "Exercise Selection and Common Injuries in Fitness Centers: A Systematic Integrative Review and Practical Recommendations",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/36232010/",
+    "date": "2022-10-05",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Revisão integrativa (39 estudos, IJERPH): lesões em academia concentram-se em ombros, coluna, joelhos e cotovelos por overuse, recuperação insuficiente e má técnica."
+  },
+  {
+    "id": "S36",
+    "title": "Posterior-Chain Resistance Training Compared to General Exercise and Walking Programmes for the Treatment of Chronic Low Back Pain in the General Population: A Systematic Review and Meta-Analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/33683497/",
+    "date": "2021-03-08",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (8 estudos, n=408, Sports Med Open): fortalecimento progressivo de cadeia posterior (12-16 sem) reduz dor lombar (SMD -0,61) sem elevar eventos adversos."
+  },
+  {
+    "id": "S37",
+    "title": "Best practice guide for patellofemoral pain based on synthesis of a systematic review, the patient voice and expert clinical reasoning",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/39401870/",
+    "date": "2024-12-18",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Diretriz BJSM (65 RCTs, n=3.796): exercício direcionado a joelho/quadril com manejo de carga e educação é terapia de primeira linha para dor patelofemoral."
+  },
+  {
+    "id": "S38",
+    "title": "Specific modes of exercise to improve rotator cuff-related shoulder pain: systematic review and meta-analysis",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/40264916/",
+    "date": "2025",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise (13 estudos, n=690): estabilização escapular, controle excêntrico e mobilidade reduzem dor de ombro relacionada ao manguito (SMD -0,31; DASH -0,60)."
+  },
+  {
+    "id": "S39",
+    "title": "Energy deficiency impairs resistance training gains in lean mass but not strength: A meta-analysis and meta-regression",
+    "url_or_doi": "https://pubmed.ncbi.nlm.nih.gov/34623696/",
+    "date": "2022-01",
+    "type": "PRIMÁRIA",
+    "reliability_note": "Meta-análise e meta-regressão (Murphy & Koehler, Scand J Med Sci Sports): déficit >=500 kcal/dia bloqueia ganho de massa magra; preservar massa magra em cutting requer déficit controlado."
+  }
+]

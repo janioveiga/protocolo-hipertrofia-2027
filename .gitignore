@@ -1,0 +1,12 @@
+# Arquivos pessoais / logs do usuário (nunca enviar ao GitHub)
+plano_ativo.json
+plano_ativo_v*.json
+OBJETIVO.md
+DOSSIE.md
+CRITICA.md
+PROTOCOLO_HIPERTROFIA_2027.md
+STATE.md
+logs/
+*.personal.json
+tmp_*/
+.DS_Store
