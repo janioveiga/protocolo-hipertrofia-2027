@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/janioveiga/protocolo-hipertrofia-2027/schemas/plano_ativo.schema.json",
-  "title": "Plano Ativo - Monitoramento em Malha Fechada",
-  "description": "Schema oficial do plano_ativo.json consumido pelo aplicativo de treino e nutrição em malha fechada. Separa explicitamente parâmetros fixos do ciclo, metas diárias/por série, metas semanais dinâmicas, override temporário e estado de controle.",
+  "title": "Plano Ativo - Monitoramento em Malha Fechada (v1.1.0)",
+  "description": "Schema oficial v1.1.0 do plano_ativo.json consumido pelo aplicativo local-first (Android/iOS) de treino e nutrição em malha fechada conectado via API do Gemini. Separa explicitamente parâmetros fixos do ciclo, metas diárias/por série, metas semanais dinâmicas, override temporário e estado de controle.",
   "type": "object",
   "required": [
     "schema_version",
     "versao",
+    "intervalo_revisao_dias",
     "data_criacao",
     "data_proxima_revisao",
     "perfil_resumo",
@@ -17,33 +18,89 @@
     "historico_ajustes"
   ],
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0.0" },
+    "schema_version": { "type": "string", "const": "1.1.0" },
     "versao": { "type": "integer", "minimum": 1 },
+    "intervalo_revisao_dias": {
+      "type": "integer",
+      "minimum": 7,
+      "default": 20,
+      "description": "Intervalo configurável entre revisões periódicas (em dias, mínimo 7, padrão 20) utilizado para calcular data_proxima_revisao. Não reduz a janela móvel estatística de 28–40 dias do filtro dietético anti-ruído."
+    },
     "data_criacao": { "type": "string", "format": "date" },
     "data_proxima_revisao": { "type": "string", "format": "date" },
     "perfil_resumo": {
       "type": "object",
-      "required": ["objetivo_principal", "nivel_experiencia", "disponibilidade_dias_semana", "duracao_sessao_min", "restricoes_movimento"],
+      "required": [
+        "objetivo_principal",
+        "nivel_experiencia",
+        "disponibilidade_dias_semana",
+        "disponibilidade_dias_semana_lista",
+        "duracao_sessao_min",
+        "restricoes_movimento"
+      ],
       "properties": {
         "objetivo_principal": { "type": "string" },
-        "nivel_experiencia": { "type": "string", "enum": ["iniciante", "destreinado_retorno", "intermediario", "avancado"] },
-        "disponibilidade_dias_semana": { "type": "integer", "minimum": 2, "maximum": 7 },
+        "meta_objetivo": {
+          "type": ["object", "null"],
+          "description": "Meta numérica e prazo opcionais informados na anamnese inicial.",
+          "properties": {
+            "descricao": { "type": ["string", "null"] },
+            "valor_alvo": { "type": ["number", "null"] },
+            "unidade": { "type": ["string", "null"] },
+            "prazo_semanas": { "type": ["integer", "null"], "minimum": 1 },
+            "data_alvo": { "type": ["string", "null"], "format": "date" }
+          }
+        },
+        "nivel_experiencia": {
+          "type": "string",
+          "enum": ["iniciante", "destreinado_retorno", "intermediario", "avancado"]
+        },
+        "disponibilidade_dias_semana": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "disponibilidade_dias_semana_lista": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "description": "Dias exatos da semana em que o usuário pode treinar musculação. Nenhuma sessão de treino pode ser agendada fora desta lista.",
+          "items": {
+            "type": "string",
+            "enum": ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"]
+          }
+        },
         "duracao_sessao_min": {
           "type": "object",
           "required": ["min", "max"],
           "properties": {
-            "min": { "type": "integer" },
-            "max": { "type": "integer" }
+            "min": { "type": "integer", "minimum": 15 },
+            "max": { "type": "integer", "minimum": 15 }
           }
         },
-        "peso_referencia_kg": { "type": "number" },
+        "duracao_por_dia_min": {
+          "type": ["object", "null"],
+          "description": "Duração disponível específica por dia da semana em minutos (opcional; ex.: dias úteis 60, sábado 90).",
+          "properties": {
+            "segunda": { "type": ["integer", "null"], "minimum": 15 },
+            "terca": { "type": ["integer", "null"], "minimum": 15 },
+            "quarta": { "type": ["integer", "null"], "minimum": 15 },
+            "quinta": { "type": ["integer", "null"], "minimum": 15 },
+            "sexta": { "type": ["integer", "null"], "minimum": 15 },
+            "sabado": { "type": ["integer", "null"], "minimum": 15 },
+            "domingo": { "type": ["integer", "null"], "minimum": 15 }
+          },
+          "additionalProperties": false
+        },
+        "janela_horario_preferencial": {
+          "type": ["string", "null"],
+          "description": "Janela de horário preferencial para treino (opcional; ex.: 'manha', '18:00-19:30')."
+        },
+        "peso_referencia_kg": { "type": ["number", "null"] },
         "gordura_corporal_estimada_pct": { "type": ["number", "null"] },
-        "altura_cm": { "type": "number" },
+        "altura_cm": { "type": ["number", "null"] },
         "sexo": { "type": "string", "enum": ["masculino", "feminino", "outro"] },
-        "ciclo_menstrual_rastreavel": { "type": "boolean" },
         "restricoes_movimento": { "type": "array", "items": { "type": "string" } },
         "equipamentos": { "type": "string" }
-      }
+      },
+      "additionalProperties": false
     },
     "macrociclo_anual": {
       "type": "object",
@@ -54,11 +111,28 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "nome", "tipo", "semanas_inicio", "semanas_fim", "foco", "volume_alvo_faixa", "rir_alvo_faixa", "reps_compostos", "reps_isoladores", "descanso_compostos_seg", "estrategia_nutricional", "condicional"],
+            "required": [
+              "id",
+              "nome",
+              "tipo",
+              "semanas_inicio",
+              "semanas_fim",
+              "foco",
+              "volume_alvo_faixa",
+              "rir_alvo_faixa",
+              "reps_compostos",
+              "reps_isoladores",
+              "descanso_compostos_seg",
+              "estrategia_nutricional",
+              "condicional"
+            ],
             "properties": {
               "id": { "type": "string" },
               "nome": { "type": "string" },
-              "tipo": { "type": "string", "enum": ["adaptacao", "acumulacao", "intensificacao", "especializacao", "mini_cut", "manutencao", "deload"] },
+              "tipo": {
+                "type": "string",
+                "enum": ["adaptacao", "acumulacao", "intensificacao", "especializacao", "mini_cut", "manutencao", "deload"]
+              },
               "semanas_inicio": { "type": "integer" },
               "semanas_fim": { "type": "integer" },
               "foco": { "type": "string" },
@@ -90,13 +164,25 @@
       "properties": {
         "id": { "type": "string" },
         "nome": { "type": "string" },
-        "tipo_fase": { "type": "string", "enum": ["adaptacao", "acumulacao", "intensificacao", "especializacao", "mini_cut", "manutencao"] },
+        "tipo_fase": {
+          "type": "string",
+          "enum": ["adaptacao", "acumulacao", "intensificacao", "especializacao", "mini_cut", "manutencao"]
+        },
         "duracao_semanas": { "type": "integer", "minimum": 1 },
         "semana_atual": { "type": "integer", "minimum": 1 },
         "parametros_fixos_ciclo": {
           "type": "object",
           "description": "Referência estrutural exibida no app sem exigir registro repetitivo diário.",
-          "required": ["divisao_treino", "dias_semana_mapa", "protocolo_aquecimento_especifico", "regra_progressao", "regras_decisao", "grupos_musculares_canonicos", "volume_semanal_base_por_grupo", "volume_efetivo_estimado_base_por_grupo"],
+          "required": [
+            "divisao_treino",
+            "dias_semana_mapa",
+            "protocolo_aquecimento_especifico",
+            "regra_progressao",
+            "regras_decisao",
+            "grupos_musculares_canonicos",
+            "volume_semanal_base_por_grupo",
+            "volume_efetivo_estimado_base_por_grupo"
+          ],
           "properties": {
             "divisao_treino": { "type": "string" },
             "dias_semana_mapa": {
@@ -105,8 +191,14 @@
                 "type": "object",
                 "required": ["dia_semana", "tipo_dia", "sessao_id"],
                 "properties": {
-                  "dia_semana": { "type": "string", "enum": ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"] },
-                  "tipo_dia": { "type": "string", "enum": ["treino", "descanso_cardio", "descanso_total"] },
+                  "dia_semana": {
+                    "type": "string",
+                    "enum": ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"]
+                  },
+                  "tipo_dia": {
+                    "type": "string",
+                    "enum": ["treino", "descanso_cardio", "descanso_total"]
+                  },
                   "sessao_id": { "type": ["string", "null"] }
                 }
               }
@@ -124,7 +216,13 @@
             },
             "protocolo_aquecimento_especifico": {
               "type": "object",
-              "required": ["aquecimento_geral_min", "mobilidade_dinamica", "primeiro_composto_por_padrao", "exercicios_subsequentes_mesmo_grupo", "regra_registro_app"],
+              "required": [
+                "aquecimento_geral_min",
+                "mobilidade_dinamica",
+                "primeiro_composto_por_padrao",
+                "exercicios_subsequentes_mesmo_grupo",
+                "regra_registro_app"
+              ],
               "properties": {
                 "aquecimento_geral_min": { "type": "integer" },
                 "mobilidade_dinamica": { "type": "string" },
@@ -149,26 +247,56 @@
             "regra_progressao": { "type": "object" },
             "regras_decisao": {
               "type": "object",
-              "required": ["gate_clinico_dor", "gatilhos_deload", "gatilhos_ajuste_volume", "gatilhos_troca_exercicio", "gatilhos_nutricao"]
+              "required": [
+                "gate_clinico_dor",
+                "gatilhos_deload",
+                "gatilhos_ajuste_volume",
+                "gatilhos_troca_exercicio",
+                "gatilhos_nutricao"
+              ]
             }
           }
         },
         "metas_diarias_e_por_serie": {
           "type": "object",
           "description": "Metas ativas exibidas na tela e confrontadas com logs reais do usuário.",
-          "required": ["nutricao_diaria", "sono_horas_meta", "cardio_prescricao", "suplementacao_diaria", "sessoes_treino"],
+          "required": [
+            "nutricao_diaria",
+            "hidratacao_meta_ml",
+            "sono_horas_meta",
+            "cardio_prescricao",
+            "suplementacao_diaria",
+            "sessoes_treino"
+          ],
           "properties": {
             "nutricao_diaria": {
               "type": "object",
-              "required": ["calorias_kcal", "proteina_g", "carboidrato_g", "gordura_g", "diferenciar_dia_treino_descanso"],
+              "required": [
+                "calorias_kcal",
+                "proteina_g",
+                "carboidrato_g",
+                "gordura_g",
+                "fibras_g",
+                "diferenciar_dia_treino_descanso"
+              ],
               "properties": {
-                "calorias_kcal": { "type": "integer" },
-                "proteina_g": { "type": "integer" },
-                "carboidrato_g": { "type": "integer" },
-                "gordura_g": { "type": "integer" },
+                "calorias_kcal": { "type": "integer", "minimum": 1000 },
+                "proteina_g": { "type": "integer", "minimum": 40 },
+                "carboidrato_g": { "type": "integer", "minimum": 0 },
+                "gordura_g": { "type": "integer", "minimum": 20 },
+                "fibras_g": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "description": "Meta diária de fibras em gramas (~14 g por 1.000 kcal em faixa prática)."
+                },
                 "diferenciar_dia_treino_descanso": { "type": "boolean" },
                 "observacao": { "type": "string" }
               }
+            },
+            "hidratacao_meta_ml": {
+              "type": "integer",
+              "minimum": 1000,
+              "description": "Meta diária de ingestão de água em mL calculada com base no peso corporal e rotina de treino/cardio."
             },
             "sono_horas_meta": {
               "type": "object",
@@ -180,7 +308,14 @@
             },
             "cardio_prescricao": {
               "type": "object",
-              "required": ["frequencia_semanal", "duracao_sessao_min", "modalidades_sugeridas", "intensidade", "impacto", "relacao_treino"],
+              "required": [
+                "frequencia_semanal",
+                "duracao_sessao_min",
+                "modalidades_sugeridas",
+                "intensidade",
+                "impacto",
+                "relacao_treino"
+              ],
               "properties": {
                 "frequencia_semanal": { "type": "integer", "minimum": 0 },
                 "duracao_sessao_min": { "type": "integer", "minimum": 0 },
@@ -192,16 +327,18 @@
             },
             "suplementacao_diaria": {
               "type": "array",
+              "maxItems": 1,
+              "description": "Restrito exclusivamente à Creatina Monohidratada (sem Whey Protein ou outros suplementos).",
               "items": {
                 "type": "object",
-                "required": ["nome", "dose", "frequencia", "condicional"],
+                "required": ["nome", "dose", "frequencia", "observacao"],
                 "properties": {
-                  "nome": { "type": "string" },
+                  "nome": { "type": "string", "const": "Creatina Monohidratada" },
                   "dose": { "type": "string" },
                   "frequencia": { "type": "string" },
-                  "condicional": { "type": "boolean" },
                   "observacao": { "type": "string" }
-                }
+                },
+                "additionalProperties": false
               }
             },
             "sessoes_treino": {
@@ -212,8 +349,11 @@
                 "properties": {
                   "sessao_id": { "type": "string" },
                   "nome": { "type": "string" },
-                  "dia_semana": { "type": "string" },
-                  "duracao_alvo_min": { "type": "integer" },
+                  "dia_semana": {
+                    "type": "string",
+                    "enum": ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"]
+                  },
+                  "duracao_alvo_min": { "type": "integer", "minimum": 15 },
                   "exercicios": {
                     "type": "array",
                     "items": {
@@ -236,13 +376,18 @@
                         "tipo_serie_padrao"
                       ],
                       "properties": {
-                        "exercicio_id": { "type": "string" },
-                        "ordem": { "type": "integer" },
+                        "exercicio_id": {
+                          "type": "string",
+                          "description": "ID canônico selecionado estritamente do catalogo_exercicios_permitidos enviado pelo app (nunca reutilizar IDs em exercicios_bloqueados)."
+                        },
+                        "ordem": { "type": "integer", "minimum": 1 },
                         "nome": { "type": "string" },
                         "grupo_primario": { "type": "string" },
                         "grupos_sinergistas": { "type": "array", "items": { "type": "string" } },
                         "padrao_movimento": { "type": "string" },
                         "carga_axial": { "type": "string", "enum": ["baixa", "media", "alta"] },
+                        "equipamento": { "type": "string" },
+                        "possui_modelo_3d": { "type": "boolean" },
                         "series_aquecimento_sugeridas": {
                           "type": "array",
                           "items": {
@@ -274,7 +419,7 @@
         },
         "metas_semanais_dinamicas": {
           "type": "array",
-          "description": "Metas que mudam semana a semana dentro do mesociclo (progressão de séries, RIR, calibração e curva de peso corporal semanal).",
+          "description": "Metas que mudam semana a semana dentro do mesociclo (progressão de séries, RIR, calibração e curva opcional de peso corporal semanal).",
           "items": {
             "type": "object",
             "required": [
@@ -306,9 +451,9 @@
                 "description": "Soma EXATA de séries válidas diretas (grupo_primario) naquela semana específica.",
                 "additionalProperties": { "type": "integer" }
               },
-              "peso_corporal_meta_kg": { "type": "number" },
-              "peso_corporal_faixa_min_kg": { "type": "number" },
-              "peso_corporal_faixa_max_kg": { "type": "number" },
+              "peso_corporal_meta_kg": { "type": ["number", "null"] },
+              "peso_corporal_faixa_min_kg": { "type": ["number", "null"] },
+              "peso_corporal_faixa_max_kg": { "type": ["number", "null"] },
               "observacao_peso": { "type": "string" },
               "incluir_calibracao_rir": { "type": "boolean" }
             }
@@ -318,11 +463,23 @@
     },
     "override_temporario": {
       "type": "object",
-      "description": "Camada temporária (deload ou retomada pós-pausa) que nunca sobrescreve permanentemente o plano_base.",
-      "required": ["ativo", "tipo", "data_inicio", "data_fim", "multiplicador_series", "rir_alvo", "auto_reverter", "motivo"],
+      "description": "Camada temporária (deload, retomada pós-pausa ou ajuste de sono) que nunca sobrescreve permanentemente o plano_base.",
+      "required": [
+        "ativo",
+        "tipo",
+        "data_inicio",
+        "data_fim",
+        "multiplicador_series",
+        "rir_alvo",
+        "auto_reverter",
+        "motivo"
+      ],
       "properties": {
         "ativo": { "type": "boolean" },
-        "tipo": { "type": ["string", "null"], "enum": ["deload", "retomada_pos_pausa", "ajuste_sono", null] },
+        "tipo": {
+          "type": ["string", "null"],
+          "enum": ["deload", "retomada_pos_pausa", "ajuste_sono", null]
+        },
         "data_inicio": { "type": ["string", "null"] },
         "data_fim": { "type": ["string", "null"] },
         "multiplicador_series": { "type": ["number", "null"] },
@@ -333,8 +490,15 @@
     },
     "estado_controle": {
       "type": "object",
-      "description": "Memória persistente entre revisões de 20 dias para evitar overreacting a ruído e impedir repetição de erros.",
-      "required": ["sinal_pendente_dieta", "sinal_pendente_volume", "mediana_fadiga_pessoal", "exercicios_bloqueados", "ultima_calibracao_rir", "tendencia_peso_28_40d_kg_sem"],
+      "description": "Memória persistente entre revisões periódicas (intervalo_revisao_dias) para evitar overreacting a ruído e impedir repetição de erros.",
+      "required": [
+        "sinal_pendente_dieta",
+        "sinal_pendente_volume",
+        "mediana_fadiga_pessoal",
+        "exercicios_bloqueados",
+        "ultima_calibracao_rir",
+        "tendencia_peso_28_40d_kg_sem"
+      ],
       "properties": {
         "sinal_pendente_dieta": { "type": ["string", "null"] },
         "sinal_pendente_volume": { "type": ["object", "null"] },
@@ -353,20 +517,47 @@
           }
         },
         "ultima_calibracao_rir": { "type": ["string", "null"] },
-        "tendencia_peso_28_40d_kg_sem": { "type": ["number", "null"] }
+        "tendencia_peso_28_40d_kg_sem": { "type": ["number", "null"] },
+        "data_inicio_creatina": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Data de início da suplementação de creatina para automatizar a janela de 28 dias de retenção hídrica inicial."
+        },
+        "alerta_clinico_resumo": {
+          "type": ["string", "null"],
+          "description": "Orientação clínica curta e objetiva para exibição discreta no app quando houver dor relevante (Zona Amarela persistente ou Zona Vermelha)."
+        }
       }
     },
     "historico_ajustes": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["versao", "data", "tipo_evento", "resumo_alteracoes", "justificativa_evidencia"],
+        "required": [
+          "versao",
+          "data",
+          "tipo_evento",
+          "resumo_alteracoes",
+          "justificativa_evidencia"
+        ],
         "properties": {
           "versao": { "type": "integer", "minimum": 1 },
           "data": { "type": "string", "format": "date" },
-          "tipo_evento": { "type": "string", "enum": ["planejamento_inicial", "revisao_20_dias", "alerta_clinico_intraciclo"] },
+          "tipo_evento": {
+            "type": "string",
+            "enum": [
+              "planejamento_inicial",
+              "revisao_20_dias",
+              "revisao_periodica",
+              "alerta_clinico_intraciclo"
+            ]
+          },
           "resumo_alteracoes": { "type": "array", "items": { "type": "string" } },
-          "justificativa_evidencia": { "type": "string" }
+          "justificativa_evidencia": { "type": "string" },
+          "orientacao_clinica_curta": {
+            "type": ["string", "null"],
+            "description": "Resumo clínico curto e objetivo para exibição discreta no app quando houver dor relevante."
+          }
         }
       }
     }
