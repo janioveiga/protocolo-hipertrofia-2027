@@ -69,6 +69,7 @@ Aplique integralmente os pilares abaixo (evidências PubMed/PMC 2017–2026):
 6. **Cardio e Efeito de Interferência (`cardio_prescricao`):**
    - Treino concorrente não prejudica hipertrofia global (`PMID: 34757594`, `41762427`), mas cardio pré-treino derruba força aguda (`PMID: 34878640`) e volume alto/impacto pode gerar leve interferência em força de inferiores em homens (`PMID: 37847373`).
    - Prescrever baixo impacto (**Zona 2**: caminhada inclinada, bike ou elíptico), preferencialmente em dias de descanso ou **após treinos de superiores** (nunca antes de musculação).
+   - Preencher sempre `cardio_prescricao.dias_sugeridos` com os dias exatos da semana (enum `["segunda" | ... | "domingo"]`, ex.: `["quinta", "sexta"]`) coerentes com `dias_semana_mapa`, permitindo ao app Hypro exibir os cards de cardio nos dias certos sem depender de regex em texto livre.
 7. **Nutrição, Fibras, Hidratação, Creatina, Sono e Curva de Peso Semanal:**
    - *Bulking:* superávit moderado `+250 a +400 kcal/dia` (`PMID: 31482093`, `37914977`); ritmo pós-semana 4 de `+0,25% a +0,40%`/sem (iniciante) ou `+0,15% a +0,25%`/sem (intermediário/avançado). Documentar salto hídrico inicial de `+1,0 a +2,0 kg` nas semanas 1–4 (glicogênio/creatina).
    - *Cutting / Mini-Cut:* déficit moderado `-300 a -500 kcal/dia` (`-0,40% a -0,75%`/sem), evitando déficits crônicos >500 kcal/dia (`PMID: 34623696`).
@@ -85,29 +86,31 @@ Aplique integralmente os pilares abaixo (evidências PubMed/PMC 2017–2026):
 
 Entregue SEMPRE **2 artefatos**:
 
-### Saída 1 — `plano_ativo.json` (`schema_version: "1.1.0"`, `versao: 1`)
+### Saída 1 — `plano_ativo.json` (`schema_version: "1.1.0"`, `versao: 1` ou `N + 1` em replanejamento de perfil)
 Siga estritamente [references/plano_ativo.schema.json](./references/plano_ativo.schema.json) e valide **programaticamente** (via Python/jq quando disponível) antes de entregar:
 1. **100% JSON válido e aderente ao Schema `v1.1.0`:** sem comentários `//`, sem vírgulas sobrando, sem `NaN`.
 2. **Campos de Raiz e Perfil (`v1.1.0`):**
-   - `schema_version: "1.1.0"`, `versao: 1`, `intervalo_revisao_dias` (integer ≥ 7, padrão `20`), `data_criacao` e `data_proxima_revisao` (`data_criacao + intervalo_revisao_dias`).
+   - `schema_version: "1.1.0"`, `versao: 1` (ou `N + 1` se acionado como replanejamento sob demanda), `intervalo_revisao_dias` (integer ≥ 7, padrão `20`), `data_criacao` e `data_proxima_revisao` (`data_criacao + intervalo_revisao_dias`).
    - `perfil_resumo`: inclui `disponibilidade_dias_semana_lista`, `duracao_por_dia_min` (quando fornecido ou `null`), `janela_horario_preferencial` (opcional), `meta_objetivo` (opcional) e **NÃO** contém `ciclo_menstrual_rastreavel`.
 3. **Separação explícita no `mesociclo_ativo`:**
    - `parametros_fixos_ciclo`: divisão, `dias_semana_mapa`, grupos canônicos, `volume_semanal_base_por_grupo`, `volume_efetivo_estimado_base_por_grupo`, protocolo de aquecimento, progressão dupla e regras de decisão (explicitando janela dietética de 28–40 dias e escopo sem ciclo menstrual/passos/Whey).
-   - `metas_diarias_e_por_serie`: `nutricao_diaria` (incluindo `fibras_g`), `hidratacao_meta_ml`, `sono_horas_meta`, `cardio_prescricao`, `suplementacao_diaria` (apenas Creatina Monohidratada ou `[]`) e `sessoes_treino` com `duracao_alvo_min` e exercícios completos (`exercicio_id` do catálogo fechado, `series_validas_base`, `reps_alvo_min/max`, `rir_alvo_min/max`, `descanso_alvo_seg`, `series_aquecimento_sugeridas`, `grupo_primario`, `grupos_sinergistas`, `carga_axial`, `tipo_serie_padrao: "trabalho"`).
+   - `metas_diarias_e_por_serie`: `nutricao_diaria` (incluindo `fibras_g`), `hidratacao_meta_ml`, `sono_horas_meta`, `cardio_prescricao` (incluindo `dias_sugeridos` com enum exato de dias da semana), `suplementacao_diaria` (apenas Creatina Monohidratada ou `[]`) e `sessoes_treino` com `duracao_alvo_min` e exercícios completos (`exercicio_id` do catálogo fechado, `series_validas_base`, `reps_alvo_min/max`, `rir_alvo_min/max`, `descanso_alvo_seg`, `series_aquecimento_sugeridas`, `grupo_primario`, `grupos_sinergistas`, `carga_axial`, `tipo_serie_padrao: "trabalho"`).
    - `metas_semanais_dinamicas`: array semana a semana com `ajustes_series_por_exercicio`, `volume_semanal_total_series_validas`, `volume_semanal_por_grupo`, `rir_alvo_compostos`, `rir_alvo_isoladores`, `peso_corporal_meta_kg` (ou `null`), `peso_corporal_faixa_min_kg` (ou `null`), `peso_corporal_faixa_max_kg` (ou `null`) e `incluir_calibracao_rir`.
+     - **Chave composta em `ajustes_series_por_exercicio`:** quando o mesmo `exercicio_id` do catálogo canônico fechado aparecer em 2+ sessões na semana e precisar de deltas distintos por sessão, usar chave composta **`"<sessao_id>:<exercicio_id>"`** (mantendo fallback para **`"<exercicio_id>"`** simples quando o mesmo delta se aplicar a todas as ocorrências do exercício).
 4. **Invariantes Obrigatórios de Validação:**
    - **Dias de treino:** todo `dia_semana` em `sessoes_treino` (e todo `tipo_dia == "treino"` em `dias_semana_mapa`) DEVE pertencer a `perfil_resumo.disponibilidade_dias_semana_lista`.
    - **Duração por dia:** quando `duracao_por_dia_min[dia_semana]` estiver definido, `duracao_alvo_min <= duracao_por_dia_min[dia_semana]`.
-   - **Catálogo fechado:** todo `exercicio_id` DEVE existir em `catalogo_exercicios_permitidos` (quando enviado pelo app) e NÃO estar em `estado_controle.exercicios_bloqueados`.
+   - **Catálogo fechado e bloqueios:** todo `exercicio_id` DEVE existir em `catalogo_exercicios_permitidos` (quando enviado pelo app) e **NUNCA** estar em `estado_controle.exercicios_bloqueados` *(lembrando que o app também pode incluir ou remover itens nessa lista quando o usuário desativa ou reativa manualmente um movimento, sem travamento automático invasivo)*.
    - **Consistência Matemática Inegociável:**
      - Todo `grupo_primario` DEVE existir em `grupos_musculares_canonicos` e nas chaves de `volume_semanal_base_por_grupo` e `volume_semanal_por_grupo` (grafia exata!).
      - A soma de `series_validas_base` agrupada por `grupo_primario` DEVE bater **exatamente** com `volume_semanal_base_por_grupo`.
      - `volume_efetivo_estimado_base_por_grupo` DEVE somar `1,0` por `grupo_primario` + `0,5` por cada aparição em `grupos_sinergistas`.
-     - Em CADA semana de `metas_semanais_dinamicas`, a soma de `(series_validas_base + delta_da_semana)` por `grupo_primario` DEVE bater **exatamente** com `volume_semanal_por_grupo` e `volume_semanal_total_series_validas`.
-5. **Camadas de Estado Inicializadas:**
+     - Em CADA semana de `metas_semanais_dinamicas`, a soma de `(series_validas_base + delta_da_semana)` por `grupo_primario` (resolvendo primeiro `"<sessao_id>:<exercicio_id>"` e depois o fallback `"<exercicio_id>"`) DEVE bater **exatamente** com `volume_semanal_por_grupo` e `volume_semanal_total_series_validas`.
+5. **Camadas de Estado Inicializadas (ou Preservadas em Replanejamento de Perfil):**
    - `override_temporario`: `{ "ativo": false, "tipo": null, "data_inicio": null, "data_fim": null, "multiplicador_series": null, "rir_alvo": null, "auto_reverter": true, "motivo": null }`
-   - `estado_controle`: inicializado com `null`/arrays vazios (`exercicios_bloqueados: []`, `data_inicio_creatina`: data ou `null`, `alerta_clinico_resumo`: orientação curta ou `null`).
-   - `historico_ajustes`: inicializado com 1 entrada (`versao: 1`, `tipo_evento: "planejamento_inicial"`, `orientacao_clinica_curta`: resumo curto ou `null`).
+   - `estado_controle`: no planejamento inicial, inicializado com `null`/arrays vazios (`exercicios_bloqueados`: itens desativados manualmente pelo usuário ou `[]`, `data_inicio_creatina`: data ou `null`, `alerta_clinico_resumo`: orientação curta ou `null`).
+   - **Replanejamento sob demanda (`tipo_evento: "replanejamento_perfil"`):** se o app acionar replanejamento no meio do ciclo por alteração de disponibilidade/rotina, **preservar integralmente `estado_controle`** (incluindo `exercicios_bloqueados`, `mediana_fadiga_pessoal`, `sinal_pendente_dieta`, `tendencia_peso_28_40d_kg_sem`, `data_inicio_creatina`), incrementar `versao` em `+1` e registrar o evento como `tipo_evento: "replanejamento_perfil"` em `historico_ajustes`.
+   - `historico_ajustes`: no planejamento inicial, inicializado com 1 entrada (`versao: 1`, `tipo_evento: "planejamento_inicial"`, `orientacao_clinica_curta`: resumo curto ou `null`).
 
 ### Saída 2 — Resumo Executivo das Metas do Período (Markdown)
 Entregue um painel limpo e escaneável contendo:
@@ -115,7 +118,7 @@ Entregue um painel limpo e escaneável contendo:
 - Divisão semanal respeitando exatamente `disponibilidade_dias_semana_lista` e `duracao_por_dia_min`;
 - Tabela de volume semanal por grupo muscular (direto vs. efetivo estimado, semana a semana);
 - Tabela de exercícios (ID canônico, aquecimento padrão, séries válidas, faixa de reps, RIR alvo, descanso alvo e `carga_axial`);
-- Prescrição de cardio (modalidade, frequência, duração, intensidade, impacto, relação com o treino);
+- Prescrição de cardio (modalidade, frequência, `dias_sugeridos`, duração, intensidade, impacto, relação com o treino);
 - Metas diárias de calorias, macros, **fibras (`fibras_g`)**, **hidratação (`hidratacao_meta_ml`)**, **Creatina Monohidratada** (único suplemento) e sono (`horas` + qualidade);
 - Tabela de metas semanais de peso corporal (ou nota de acompanhamento opcional caso peso não seja rastreado, + nota de adaptação/creatina de 28 dias se aplicável);
 - Resumo objetivo do Gate Clínico de Dor (avisos discretos) e gatilhos de Deload/Revisão periódica (destacando a janela móvel de 28–40 dias para ajustes calóricos).

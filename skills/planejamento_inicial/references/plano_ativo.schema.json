@@ -319,6 +319,15 @@
               "properties": {
                 "frequencia_semanal": { "type": "integer", "minimum": 0 },
                 "duracao_sessao_min": { "type": "integer", "minimum": 0 },
+                "dias_sugeridos": {
+                  "type": ["array", "null"],
+                  "uniqueItems": true,
+                  "description": "Dias exatos da semana sugeridos para exibição dos cards de cardio no app (opcional; ex.: ['quinta', 'sexta']), sem depender de regex em texto livre.",
+                  "items": {
+                    "type": "string",
+                    "enum": ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"]
+                  }
+                },
                 "modalidades_sugeridas": { "type": "array", "items": { "type": "string" } },
                 "intensidade": { "type": "string" },
                 "impacto": { "type": "string", "enum": ["baixo", "moderado", "alto"] },
@@ -442,7 +451,7 @@
               "rir_alvo_isoladores": { "type": "string" },
               "ajustes_series_por_exercicio": {
                 "type": "object",
-                "description": "Delta de séries válidas em relação a series_validas_base (ex.: -1 na semana de adaptação ou +1 em sobrecarga). Omitir chave = delta 0.",
+                "description": "Delta de séries válidas em relação a series_validas_base (ex.: -1 na semana de adaptação ou +1 em sobrecarga). Suporta chave composta '<sessao_id>:<exercicio_id>' quando o mesmo exercicio_id do catálogo canônico aparece em 2+ sessões na semana com deltas distintos, mantendo fallback para '<exercicio_id>' simples (aplica o mesmo delta a todas as ocorrências do exercício). Omitir chave = delta 0.",
                 "additionalProperties": { "type": "integer" }
               },
               "volume_semanal_total_series_validas": { "type": "integer" },
@@ -505,6 +514,7 @@
         "mediana_fadiga_pessoal": { "type": ["number", "null"] },
         "exercicios_bloqueados": {
           "type": "array",
+          "description": "Lista de exercícios que o agente NUNCA deve re-prescrever. Pode conter bloqueios registrados pelo agente em auditoria (ex.: Zona Amarela persistente/estagnação) ou itens incluídos/removidos manualmente pelo usuário no app ao optar por desativar ou reativar um movimento (sem travamento automático invasivo).",
           "items": {
             "type": "object",
             "required": ["exercicio_id", "nome", "motivo", "data_bloqueio"],
@@ -512,7 +522,12 @@
               "exercicio_id": { "type": "string" },
               "nome": { "type": "string" },
               "motivo": { "type": "string" },
-              "data_bloqueio": { "type": "string" }
+              "data_bloqueio": { "type": "string" },
+              "origem": {
+                "type": "string",
+                "enum": ["auditoria_agente", "usuario_manual"],
+                "description": "Origem opcional do bloqueio: registrado pela auditoria do agente ou desativado manualmente pelo usuário no app."
+              }
             }
           }
         },
@@ -545,10 +560,12 @@
           "data": { "type": "string", "format": "date" },
           "tipo_evento": {
             "type": "string",
+            "description": "Tipo do evento registrado no histórico. Usar 'replanejamento_perfil' quando o usuário alterar disponibilidade/rotina no meio do ciclo e acionar replanejamento sob demanda preservando estado_controle.",
             "enum": [
               "planejamento_inicial",
               "revisao_20_dias",
               "revisao_periodica",
+              "replanejamento_perfil",
               "alerta_clinico_intraciclo"
             ]
           },
