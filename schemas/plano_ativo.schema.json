@@ -21,13 +21,12 @@
     "schema_version": { "type": "string", "const": "1.1.0" },
     "versao": { "type": "integer", "minimum": 1 },
     "intervalo_revisao_dias": {
-      "type": "integer",
+      "type": ["integer", "null"],
       "minimum": 7,
-      "default": 20,
-      "description": "Intervalo configurável entre revisões periódicas (em dias, mínimo 7, padrão 20) utilizado para calcular data_proxima_revisao. Não reduz a janela móvel estatística de 28–40 dias do filtro dietético anti-ruído."
+      "description": "Intervalo configurável entre revisões periódicas (em dias, mínimo 7, null para não agendar) utilizado para calcular data_proxima_revisao. Não reduz a janela móvel estatística de 28–40 dias do filtro dietético anti-ruído."
     },
     "data_criacao": { "type": "string", "format": "date" },
-    "data_proxima_revisao": { "type": "string", "format": "date" },
+    "data_proxima_revisao": { "type": ["string", "null"], "format": "date" },
     "perfil_resumo": {
       "type": "object",
       "required": [
@@ -55,10 +54,10 @@
           "type": "string",
           "enum": ["iniciante", "destreinado_retorno", "intermediario", "avancado"]
         },
-        "disponibilidade_dias_semana": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "disponibilidade_dias_semana": { "type": "integer", "minimum": 0, "maximum": 7 },
         "disponibilidade_dias_semana_lista": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "maxItems": 7,
           "uniqueItems": true,
           "description": "Dias exatos da semana em que o usuário pode treinar musculação. Nenhuma sessão de treino pode ser agendada fora desta lista.",
@@ -406,6 +405,20 @@
                               "pct_carga_trabalho": { "type": "integer" },
                               "reps": { "type": "string" },
                               "descanso_seg": { "type": "integer" }
+                            }
+                          }
+                        },
+                        "series_personalizadas": {
+                          "type": "array", "minItems": 1,
+                          "items": {
+                            "type": "object", "additionalProperties": false,
+                            "required": ["tipo_serie", "reps_alvo", "rir_alvo", "carga_alvo_kg", "descanso_seg"],
+                            "properties": {
+                              "tipo_serie": { "enum": ["trabalho", "drop_set", "ate_falha"] },
+                              "reps_alvo": { "type": "integer", "minimum": 1, "maximum": 100 },
+                              "rir_alvo": { "type": "integer", "minimum": 0, "maximum": 5 },
+                              "carga_alvo_kg": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+                              "descanso_seg": { "type": "integer", "minimum": 30 }
                             }
                           }
                         },
