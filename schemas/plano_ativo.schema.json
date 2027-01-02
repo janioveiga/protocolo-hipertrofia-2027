@@ -289,6 +289,39 @@
                   "description": "Meta diária de fibras em gramas (~14 g por 1.000 kcal em faixa prática)."
                 },
                 "diferenciar_dia_treino_descanso": { "type": "boolean" },
+                "metas_dia_descanso": {
+                  "type": ["object", "null"],
+                  "description": "Metas nutricionais opcionais para dias sem treino de força quando diferenciar_dia_treino_descanso for verdadeiro.",
+                  "required": ["calorias_kcal", "proteina_g", "carboidrato_g", "gordura_g", "fibras_g"],
+                  "properties": {
+                    "calorias_kcal": { "type": "integer", "minimum": 1000 },
+                    "proteina_g": { "type": "integer", "minimum": 40 },
+                    "carboidrato_g": { "type": "integer", "minimum": 0 },
+                    "gordura_g": { "type": "integer", "minimum": 20 },
+                    "fibras_g": { "type": "integer", "minimum": 10 }
+                  }
+                },
+                "plano_refeicoes": {
+                  "type": "array",
+                  "description": "Distribuição opcional das metas diárias em refeições planejadas editáveis no aplicativo.",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "nome", "categoria", "calorias_kcal", "proteina_g", "carboidrato_g", "gordura_g", "fibras_g"],
+                    "properties": {
+                      "id": { "type": "string", "minLength": 1 },
+                      "nome": { "type": "string", "minLength": 1 },
+                      "categoria": { "type": "string", "enum": ["cafe", "almoco", "lanche", "jantar", "ceia", "outro"] },
+                      "horario_sugerido": { "type": ["string", "null"] },
+                      "calorias_kcal": { "type": "number", "minimum": 0 },
+                      "proteina_g": { "type": "number", "minimum": 0 },
+                      "carboidrato_g": { "type": "number", "minimum": 0 },
+                      "gordura_g": { "type": "number", "minimum": 0 },
+                      "fibras_g": { "type": "number", "minimum": 0 },
+                      "alimentos_sugeridos": { "type": ["string", "null"] },
+                      "dias_aplicaveis": { "type": "string", "enum": ["todos", "treino", "descanso"] }
+                    }
+                  }
+                },
                 "observacao": { "type": "string" }
               }
             },
